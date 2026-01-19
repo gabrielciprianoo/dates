@@ -52,114 +52,105 @@ const Form = ({ patients, setPatients, patient }) => {
         setDate('')
         setSymptoms('')
     }
+
+    const inputClasses = "w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
+    const labelClasses = "block text-sm font-semibold text-slate-700 mb-2"
+
     return (
-        <div className="md:w-1/2 lg:w-2/5">
-            <h1 className="font-black  text-3xl text-center">Seguimiento Pacientes</h1>
-            <p className="text-lg mt-5 text-center mb-10">
-                Agrega Pacientes y {''}
-                <span className="text-indigo-600 font-bold">Administralos</span>
-            </p>
-
-            <form action="" className="bg-white shadow-md rounded-lg py-10 px-5 mb-10 mx-5">
-                {
-                    error && <Error>Todos los campos son obligatorios</Error>
-
-                }
-                <div className="mb-5">
-                    <label
-                        htmlFor="pet"
-                        className="block text-gray-700 uppercase font-bold "
-                    >
-                        Nombre Mascota
-                    </label>
-                    <input
-                        type="text"
-                        name="pet"
-                        id="pet"
-                        placeholder="Ingresa el nombre de la mascota"
-                        className="border-2 w-full p-2 mt-2 placeholder-gray-400 rounded-md"
-                        value={pet}
-                        onChange={(e) => { setPet(e.target.value) }}
-                    />
+        <div className="md:w-1/2 lg:w-2/5 px-4">
+            <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                <div className="mb-8">
+                    <h2 className="text-2xl font-bold text-slate-800">Agregar Paciente</h2>
+                    <p className="text-slate-500 mt-1">Completa el formulario para registrar una nueva cita</p>
                 </div>
 
-                <div className="mb-5">
-                    <label
-                        htmlFor="name"
-                        className="block text-gray-700 uppercase font-bold "
-                    >
-                        Nombre Propietario
-                    </label>
-                    <input
-                        type="text"
-                        name="name"
-                        id="name"
-                        placeholder="Ingresa el nombre del propietario"
-                        className="border-2 w-full p-2 mt-2 placeholder-gray-400 rounded-md"
-                        value={owner}
-                        onChange={(e) => { setOwner(e.target.value) }}
-                    />
-                </div>
+                <form onSubmit={handleSubmmit}>
+                    {error && <Error>Todos los campos son obligatorios</Error>}
 
-                <div className="mb-5">
-                    <label
-                        htmlFor="email"
-                        className="block text-gray-700 uppercase font-bold "
-                    >
-                        Email
-                    </label>
-                    <input
-                        type="email"
-                        name="email"
-                        id="email"
-                        placeholder="Ingresa el email del propietario"
-                        className="border-2 w-full p-2 mt-2 placeholder-gray-400 rounded-md"
-                        value={email}
-                        onChange={(e) => { setEmail(e.target.value) }}
-                    />
-                </div>
+                    <div className="space-y-5">
+                        <div>
+                            <label htmlFor="pet" className={labelClasses}>
+                                Nombre de la Mascota
+                            </label>
+                            <input
+                                type="text"
+                                name="pet"
+                                id="pet"
+                                placeholder="Ej: Max, Luna, Rocky..."
+                                className={inputClasses}
+                                value={pet}
+                                onChange={(e) => { setPet(e.target.value) }}
+                            />
+                        </div>
 
-                <div className="mb-5">
-                    <label
-                        htmlFor="date"
-                        className="block text-gray-700 uppercase font-bold "
-                    >
-                        Alta
-                    </label>
-                    <input
-                        type="date"
-                        name="date"
-                        id="date"
-                        className="border-2 w-full p-2 mt-2 placeholder-gray-400 rounded-md"
-                        value={date}
-                        onChange={(e) => { setDate(e.target.value) }}
-                    />
-                </div>
-                <div className="mb-5">
-                    <label
-                        htmlFor="symptoms"
-                        className="block text-gray-700 uppercase font-bold "
-                    >
-                        Sintomas
-                    </label>
-                    <textarea
-                        name="symptoms"
-                        id="symptoms"
-                        placeholder="Describe los sintomas de la mascota"
-                        className="border-2 w-full p-2 mt-2 placeholder-gray-400 rounded-md"
-                        value={symptoms}
-                        onChange={(e) => { setSymptoms(e.target.value) }}
-                    />
-                </div>
+                        <div>
+                            <label htmlFor="name" className={labelClasses}>
+                                Nombre del Propietario
+                            </label>
+                            <input
+                                type="text"
+                                name="name"
+                                id="name"
+                                placeholder="Nombre completo del dueño"
+                                className={inputClasses}
+                                value={owner}
+                                onChange={(e) => { setOwner(e.target.value) }}
+                            />
+                        </div>
 
-                <input
-                    type="submit"
-                    className="bg-indigo-600 w-full p-3 text-white uppercase font-bold hover:bg-indigo-700 cursor-pointer transition-colors"
-                    value="Agregar Paciente"
-                    onClick={(e) => { handleSubmmit(e) }}
-                />
+                        <div>
+                            <label htmlFor="email" className={labelClasses}>
+                                Email de Contacto
+                            </label>
+                            <input
+                                type="email"
+                                name="email"
+                                id="email"
+                                placeholder="correo@ejemplo.com"
+                                className={inputClasses}
+                                value={email}
+                                onChange={(e) => { setEmail(e.target.value) }}
+                            />
+                        </div>
 
-            </form>
+                        <div>
+                            <label htmlFor="date" className={labelClasses}>
+                                Fecha de Alta
+                            </label>
+                            <input
+                                type="date"
+                                name="date"
+                                id="date"
+                                className={inputClasses}
+                                value={date}
+                                onChange={(e) => { setDate(e.target.value) }}
+                            />
+                        </div>
+
+                        <div>
+                            <label htmlFor="symptoms" className={labelClasses}>
+                                Sintomas
+                            </label>
+                            <textarea
+                                name="symptoms"
+                                id="symptoms"
+                                placeholder="Describe los sintomas observados..."
+                                className={`${inputClasses} resize-none`}
+                                rows="4"
+                                value={symptoms}
+                                onChange={(e) => { setSymptoms(e.target.value) }}
+                            />
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        className="w-full mt-8 bg-teal-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition-colors"
+                    >
+                        Agregar Paciente
+                    </button>
+                </form>
+            </div>
         </div>
     )
 }
